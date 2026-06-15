@@ -12,6 +12,9 @@
 
 const apiKey = import.meta.env.VITE_API_KEY as string | undefined;
 
+/** Socket.IO server — hardcoded, not read from .env */
+export const SOCKET_URL = 'https://speech-text-transmitter-socket.onrender.com';
+
 export const env = {
   /** Required — OpenAI API key for realtime + batch transcription */
   openaiApiKey: apiKey?.trim() || undefined,
@@ -42,9 +45,7 @@ export const env = {
     'Transcribe spoken English accurately.',
 
   /** Socket.IO server URL for broadcasting transcripts */
-  socketUrl:
-    (import.meta.env.VITE_SOCKET_URL as string | undefined)?.trim() ||
-    'http://localhost:3001',
+  socketUrl: SOCKET_URL,
 } as const;
 
 export function getOpenAIApiKey(): string {
